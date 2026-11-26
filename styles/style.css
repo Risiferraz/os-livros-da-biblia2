@@ -18,13 +18,12 @@ body {
 /*      PÁGINA 1        */
 
 #pagina1 {
-    width: 95vw;
     max-width: 700px;
     background-color: #e0c282;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 41dvh 14dvh 14dvh 14dvh 17dvh;
+    grid-template-rows: 41dvh 14dvh 14dvh 14dvh auto;
     align-items: center;
     justify-items: center;
     position: relative;
@@ -56,6 +55,7 @@ body {
 #start {
     background: rgb(182, 114, 13);
     width: 30%;
+    margin: 2%;
     aspect-ratio: 3 / 1;
     max-width: 200px;
     font-size: clamp(20px, 5vw, 37px);
