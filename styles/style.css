@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
 /* Tablets e desktops com telas acima de 700px */
 
 * {
@@ -18,15 +20,11 @@ body {
 #pagina1 {
     width: 95vw;
     max-width: 700px;
-    max-height: 97vh;
-    aspect-ratio: 1 / 1.4;
     background-color: #e0c282;
-    margin: 1vh auto;
-    padding: 3% 0;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 41% 15% 13% 13% 1fr;
-    gap: 2.5%;
+    grid-template-rows: 41dvh 14dvh 14dvh 14dvh 17dvh;
     align-items: center;
     justify-items: center;
     position: relative;
@@ -36,7 +34,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    border: transparent;
+    padding: 1%;
 }
 
 .botao {
@@ -61,13 +59,9 @@ body {
     aspect-ratio: 3 / 1;
     max-width: 200px;
     font-size: clamp(20px, 5vw, 37px);
-    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-family: Anton, Impact, 'Arial Narrow Bold', sans-serif;
     border-radius: 8px;
     border: outset 5px rgb(252, 237, 177);
-    grid-column: 1;
-    grid-row: 5;
-    align-self: end;
-    margin-bottom: 3%;
 }
 
 /* -----------------------------------------------------------------------------*/
@@ -100,7 +94,7 @@ body {
     width: 180px;
     height: 60px;
     font-size: 30px;
-    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-family: Anton, Impact, 'Arial Narrow Bold', sans-serif;
     border-radius: 8px;
     border: outset 5px rgb(252, 237, 177);
     grid-column: 1;
@@ -136,7 +130,7 @@ body {
     width: 180px;
     height: 60px;
     font-size: 30px;
-    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-family: Anton, Impact, 'Arial Narrow Bold', sans-serif;
     border-radius: 8px;
     border: outset 5px rgb(252, 237, 177);
     grid-column: 1;
