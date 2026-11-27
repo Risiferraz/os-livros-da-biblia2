@@ -22,7 +22,6 @@ body {
     background-color: #e0c282;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr;
     grid-template-rows: 41dvh 14dvh 14dvh 14dvh auto;
     align-items: center;
     justify-items: center;

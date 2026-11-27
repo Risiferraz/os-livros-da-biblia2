@@ -1,8 +1,8 @@
 /* COR VERDE - TELAS COM ALTURA MENOR OU IGUAL A 860PX */
 @media screen and (max-height: 860px) {
-    /* body {
+    body {
         background-color: #29b430;
-    } */
+    }
 
     #pagina1 {
         max-width: 560px;
@@ -30,9 +30,9 @@
 /* COR VERMELHA - TELAS COM ALTURA MENOR OU IGUAL A 780PX */
 
 @media screen and (max-height: 780px) {
-    /* body {
+    body {
         background-color: #dd0f0f;
-    } */
+    }
 
     #pagina1 {
         max-width: 540px;
@@ -63,9 +63,9 @@
 /* --------------------------------------------------*/
 /* COR MARROM Smartphones - TELAS DE 429 ATÉ 570PX */
 @media screen and (max-width: 570px) {
-    /* body {
+    body {
         background-color: #320e08;
-    } */
+    }
 
     #pagina2 {
         grid-template-rows: 80px 280px 80px 110px 80px 85px 130px;
@@ -145,7 +145,7 @@
 @media screen and (max-width: 428px) {
 
     #pagina1 {
-        /* background-color: #d1d356; */
+        background-color: #d1d356;
         width: 100vw;
         height: 100vh;
         max-height: none;
@@ -328,13 +328,13 @@
 
 @media screen and (max-width: 390px) {
 
-    /* #pagina1 {
+    #pagina1 {
         background-color: #4b71b8;
     }
 
     #pagina2 {
         background-color: #4b71b8;
-    } */
+    }
 
     #obs2 {
         line-height: 1.2rem;
@@ -379,14 +379,13 @@
 /* COR VERMELHO Smartphones - TELAS DE LARGURA ATÉ 360PX */
 
 @media screen and (max-width: 360px) {
-    /* 
     #pagina1 {
         background-color: #f70f0f;
     }
 
     #pagina2 {
         background-color: #f70f0f;
-    } */
+    }
 
     #proxima-fase {
         font-size: 19px;
@@ -398,14 +397,14 @@
 /* COR LARANJA Smartphones - TELAS DE LARGURA ATÉ 375PX E ALTURA DE ATÉ 667PX */
 
 @media screen and (max-width: 375px) and (max-height: 667px) {
-    /* 
+    
     #pagina1 {
         background-color: #f7ae0f;
     }
 
     #pagina2 {
         background-color: #f7c80f;
-    } */
+    }
 
     #obs2 {
         line-height: 1rem;
