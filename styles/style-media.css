@@ -140,7 +140,7 @@
 }
 
 /* --------------------------------------------------*/
-/* COR AMARELO Smartphones - TELAS DE 391 ATÉ 428PX */
+/* COR AMARELO Smartphones - TELAS DE 394 ATÉ 428PX */
 
 @media screen and (max-width: 428px) {
 
@@ -324,9 +324,9 @@
 }
 
 /* --------------------------------------------------*/
-/* COR AZUL CELESTE Smartphones - TELAS DE 361 ATÉ 390PX */
+/* COR AZUL CELESTE Smartphones - TELAS DE 361 ATÉ 393PX */
 
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 393px) {
 
     #pagina1 {
         background-color: #4b71b8;
@@ -385,7 +385,7 @@
 
     #pagina2 {
         background-color: #f70f0f;
-    }
+    } */
 
     #proxima-fase {
         font-size: 19px;
