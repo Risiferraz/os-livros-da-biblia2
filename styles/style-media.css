@@ -16,10 +16,10 @@
     .botao {
         width: 90%;
     }
-
+/* 
     #pagina2 {
         grid-template-rows: 9vh 33vh 10vh 13vh 9vh 7vh auto;
-    }
+    } */
 
     .caixa-dropped {
         width: 155px;
@@ -146,12 +146,8 @@
 
     #pagina1 {
         background-color: #d1d356;
-        width: 100vw;
         height: 100vh;
         max-height: none;
-        padding: 3% 2%;
-        margin: 0;
-        grid-template-rows: 38% 15% 13% 13% 1fr;
     }
 
     #img1 {
