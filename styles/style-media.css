@@ -1,5 +1,5 @@
 /* COR VERDE - TELAS COM ALTURA MENOR OU IGUAL A 860PX */
-@media screen and (max-height: 860px) {
+/* @media screen and (max-height: 860px) {
     body {
         background-color: #29b430;
     }
@@ -16,16 +16,16 @@
     .botao {
         width: 90%;
     }
-/* 
+
     #pagina2 {
         grid-template-rows: 9vh 33vh 10vh 13vh 9vh 7vh auto;
-    } */
+    }
 
     .caixa-dropped {
         width: 155px;
         height: 85%;
     }
-}
+} */
 
 /* COR VERMELHA - TELAS COM ALTURA MENOR OU IGUAL A 780PX */
 
@@ -39,8 +39,12 @@
         margin: 0 auto;
     }
 
+    .botao {
+        width: 70%;
+    }
+
     #pagina2 {
-        grid-template-rows: 80px 280px 80px 110px 80px 65px 120px;
+        /* grid-template-rows: 80px 280px 80px 110px 80px 65px 120px; */
         height: auto;
     }
 
@@ -62,7 +66,7 @@
 
 /* --------------------------------------------------*/
 /* COR MARROM Smartphones - TELAS DE 429 ATÉ 570PX */
-@media screen and (max-width: 570px) {
+/* @media screen and (max-width: 570px) {
     body {
         background-color: #320e08;
     }
@@ -137,7 +141,7 @@
         font-size: 1.8vw;
     }
 
-}
+} */
 
 /* --------------------------------------------------*/
 /* COR AMARELO Smartphones - TELAS DE 394 ATÉ 428PX */
@@ -146,13 +150,7 @@
 
     #pagina1 {
         background-color: #d1d356;
-        height: 100vh;
-        max-height: none;
-    }
-
-    #img1 {
-        align-self: start;
-        margin-top: 5%;
+        height: 100dvh;
     }
 
     #img1:hover {
@@ -376,12 +374,12 @@
 
 @media screen and (max-width: 360px) {
     #pagina1 {
-        background-color: #f70f0f;
+        background-color: rosybrown;
     }
 
     #pagina2 {
-        background-color: #f70f0f;
-    } */
+        background-color: rosybrown;
+    }
 
     #proxima-fase {
         font-size: 19px;
@@ -393,7 +391,7 @@
 /* COR LARANJA Smartphones - TELAS DE LARGURA ATÉ 375PX E ALTURA DE ATÉ 667PX */
 
 @media screen and (max-width: 375px) and (max-height: 667px) {
-    
+
     #pagina1 {
         background-color: #f7ae0f;
     }
@@ -431,7 +429,7 @@
 /* --------------------------------------------------*/
 /* LANDSCAPE LARGURA DE ATÉ 954 E ALTURA DE ATÉ 599PX */
 
-@media screen and (orientation: landscape) and (max-width: 954px) {
+@media screen and (orientation: landscape) and (max-width: 700px) {
 
     #landscape-warning {
         display: flex !important;
