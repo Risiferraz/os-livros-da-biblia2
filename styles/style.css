@@ -71,15 +71,12 @@ body {
     /* -----------------------------------------------------------------------------*/
     /*      VELHO TESTAMENTO      */
     #velho-testamento {
-        width: 600px;
-        height: 97vh;
+        max-width: 600px;
         background-color: #e0c282;
-        margin: 1vh auto;
-        padding: 1% 0;
+        margin: 0 auto;
         display: none;
         position: relative;
-        grid-template-columns: 1fr;
-        grid-template-rows: 85% 15%;
+        grid-template-rows: 85dvh 15dvh;
         align-items: center;
         justify-items: center;
     }
@@ -88,9 +85,6 @@ body {
         width: 100%;
         height: 100%;
         object-fit: contain;
-        grid-column: 1;
-        grid-row: 1;
-        align-self: center;
     }
 
     #retornarvt {
@@ -110,14 +104,13 @@ body {
     /*      NOVO TESTAMENTO      */
     #novo-testamento {
         width: 600px;
-        height: 97vh;
         background-color: #e0c282;
         margin: 1vh auto;
         padding: 1% 0;
         display: none;
         position: relative;
         grid-template-columns: 50% 50%;
-        grid-template-rows: 85% 15%;
+        grid-template-rows: 85dvh 15dvh;
         align-items: center;
         justify-items: center;
     }
@@ -147,14 +140,13 @@ body {
     /*      APOCRIFOS      */
     #apocrifos {
         width: 600px;
-        height: 97vh;
         background-color: #e0c282;
         margin: 1vh auto;
         padding: 1% 0;
         display: none;
         position: relative;
         grid-template-columns: 50% 50%;
-        grid-template-rows: 85% 15%;
+        grid-template-rows: 85dvh 15dvh;
         align-items: center;
         justify-items: center;
     }
