@@ -85,6 +85,7 @@ body {
         width: 100%;
         height: 100%;
         object-fit: contain;
+        padding-top: 2%;
     }
 
     #retornarvt {
@@ -102,14 +103,13 @@ body {
 
     /* -----------------------------------------------------------------------------*/
     /*      NOVO TESTAMENTO      */
+    
     #novo-testamento {
-        width: 600px;
+        max-width: 600px;
         background-color: #e0c282;
-        margin: 1vh auto;
-        padding: 1% 0;
+        margin: 0 auto;
         display: none;
         position: relative;
-        grid-template-columns: 50% 50%;
         grid-template-rows: 85dvh 15dvh;
         align-items: center;
         justify-items: center;
@@ -138,14 +138,13 @@ body {
 
     /* -----------------------------------------------------------------------------*/
     /*      APOCRIFOS      */
+
     #apocrifos {
-        width: 600px;
+        max-width: 600px;
         background-color: #e0c282;
-        margin: 1vh auto;
-        padding: 1% 0;
+        margin: 0 auto;
         display: none;
         position: relative;
-        grid-template-columns: 50% 50%;
         grid-template-rows: 85dvh 15dvh;
         align-items: center;
         justify-items: center;
