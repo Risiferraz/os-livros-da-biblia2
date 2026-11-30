@@ -443,13 +443,17 @@ h2 {
     height: 160px;
     position: absolute;
     transform: rotate(90deg);
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    cursor: grab;
 }
 
-.draggable:hover {
-    /*droppable-hover = tranformação da cx de receber elemento quando o mouse passa por ela*/
-    border-width: 2px;
-    cursor: move;
-    transform: rotate(0deg);
+.livro-em-arraste {
+    position: fixed;
+    z-index: 10000;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
 }
 
 #seta2 {

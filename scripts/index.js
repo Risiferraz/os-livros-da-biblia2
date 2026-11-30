@@ -10,7 +10,6 @@ const pontuacao = new Pontuacao("indicador")
 let listaDeNumerosAleatoriosJaSorteados = []
 const listaDeLivrosJaAcertados = []
 let ultimoNumeroSorteado = 999
-let dragged = null
 const gerenciadorDeErros = new GerenciadorDeErros()
 const gerenciadorDosLivros = new GerenciadorDosLivros()
 const botaoSair = new BotaoSair()
@@ -302,47 +301,103 @@ function autocomplete(inp, arr) {
 import { opcoesFalsas } from './opcoesFalsas.js';
 const opcoesParaAutocomplete = listaDeLivros.map(b => b.id).concat(opcoesFalsas);
 autocomplete(document.getElementById("nome-do-livro"), opcoesParaAutocomplete);
-// let dragged = null;
+const despenserLivros = document.getElementById("despenser-livros")
+let arraste = null
 
-document.addEventListener("dragstart", event => {
-  dragged = event.target;
-  setTimeout(() => {
-    event.target.style.opacity = "0"; // Deixa a imagem transparente durante o arraste
-  }, 0);
-});
-document.addEventListener("dragend", event => {
-  dragged = event.target;
-  document.getElementById("at").classList.remove("caixa-dropped-escolha")
-  document.getElementById("nt").classList.remove("caixa-dropped-escolha")
-  document.getElementById("at").classList.remove("caixa-dropped-hover")
-  document.getElementById("nt").classList.remove("caixa-dropped-hover")
-});
-document.addEventListener("dragleave", event => {
-  document.getElementById("at").classList.remove("caixa-dropped-hover")
-  document.getElementById("nt").classList.remove("caixa-dropped-hover")
-});
-document.addEventListener("dragover", event => {
-  if (event.target.classList && event.target.classList.contains("caixa-dropped")) {
-    document.getElementById("at").classList.add("caixa-dropped-escolha");
-    document.getElementById("nt").classList.add("caixa-dropped-escolha");
-  }
-  event.preventDefault();
-});
+despenserLivros.addEventListener("pointerdown", event => {
+  const imagem = event.target.closest(".draggable")
+  if (!imagem || !livroCorreto || arraste || event.button !== 0) return
 
-document.addEventListener("dragleave", event => {
-  if (event.target.classList && event.target.classList.contains("caixa-dropped")) {
-    event.target.classList.remove("caixa-dropped-hover");
+  event.preventDefault()
+  imagem.setPointerCapture(event.pointerId)
+  const previa = imagem.cloneNode()
+  previa.removeAttribute("id")
+  previa.className = "livro-em-arraste"
+  previa.setAttribute("aria-hidden", "true")
+  previa.style.width = `${imagem.offsetWidth}px`
+  previa.style.height = `${imagem.offsetHeight}px`
+  document.body.append(previa)
+  imagem.style.opacity = "0"
+  arraste = { imagem, previa, pointerId: event.pointerId, destino: null, quadro: null }
+  atualizaArraste(event)
+})
+
+function encontraDestino(x, y) {
+  return document.elementFromPoint(x, y)?.closest("#at, #nt") ?? null
+}
+
+function destacaDestino(destino) {
+  if (arraste.destino === destino) return
+  arraste.destino?.classList.remove("caixa-dropped-escolha")
+  destino?.classList.add("caixa-dropped-escolha")
+  arraste.destino = destino
+}
+
+function atualizaArraste(event) {
+  arraste.x = event.clientX
+  arraste.y = event.clientY
+  arraste.previa.style.left = `${arraste.x}px`
+  arraste.previa.style.top = `${arraste.y}px`
+  destacaDestino(encontraDestino(arraste.x, arraste.y))
+
+  if (arraste.quadro === null) {
+    arraste.quadro = requestAnimationFrame(rolaDuranteArraste)
   }
-});
-document.addEventListener("drop", event => {
-  // impedir a ação padrão (default) e assim permitir dropagem para elementos dragaveis)
-  event.preventDefault();
-  if (livroCorreto.isDoTestamento(event.target.id)) {
-    realizaAcoesDeAcerto()
+}
+
+function rolaDuranteArraste() {
+  const margem = 48
+  const distanciaDoFim = window.innerHeight - arraste.y
+  const velocidade = Math.ceil(Math.max(0, margem - distanciaDoFim) / 4)
+    - Math.ceil(Math.max(0, margem - arraste.y) / 4)
+
+  if (velocidade) {
+    window.scrollBy(0, velocidade)
+    destacaDestino(encontraDestino(arraste.x, arraste.y))
+    arraste.quadro = requestAnimationFrame(rolaDuranteArraste)
+  } else {
+    arraste.quadro = null
+  }
+}
+
+despenserLivros.addEventListener("pointermove", event => {
+  if (arraste?.pointerId === event.pointerId) atualizaArraste(event)
+})
+
+function limpaArraste() {
+  const { imagem, previa, quadro, pointerId } = arraste
+  cancelAnimationFrame(quadro)
+  destacaDestino(null)
+  previa.remove()
+  imagem.style.opacity = ""
+  arraste = null
+  if (imagem.hasPointerCapture(pointerId)) imagem.releasePointerCapture(pointerId)
+}
+
+despenserLivros.addEventListener("pointerup", event => {
+  if (arraste?.pointerId !== event.pointerId) return
+
+  const destino = encontraDestino(event.clientX, event.clientY)
+  const imagem = arraste.imagem
+  limpaArraste()
+  if (!destino) return
+  if (livroCorreto.isDoTestamento(destino.id)) {
+    realizaAcoesDeAcerto(imagem)
   } else {
     realizaAcoesDeErro()
   }
-});
+})
+
+function cancelaArraste(event) {
+  if (arraste?.pointerId === event.pointerId) limpaArraste()
+}
+
+despenserLivros.addEventListener("pointercancel", cancelaArraste)
+despenserLivros.addEventListener("lostpointercapture", cancelaArraste)
+window.addEventListener("blur", () => {
+  if (arraste) limpaArraste()
+})
+
 function realizaAcoesDeErro() {
   pontuacao.errandoTestamento()
   document.getElementById("modal-erro").checked = true
@@ -355,10 +410,10 @@ function realizaAcoesDeErro() {
   }, 1200)
 }
 
-function realizaAcoesDeAcerto() {
+function realizaAcoesDeAcerto(imagem) {
   pontuacao.adicionaPontuacaoCorretaTestamento()
   livroCorreto.fechaABiblia()
-  dragged.style.display = "none"
+  imagem.remove()
   inputDeResposta.value = ""
   inputDeResposta.disabled = true
   verificaFimDeJogo()

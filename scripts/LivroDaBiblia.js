@@ -19,7 +19,7 @@ export class LivroDaBiblia {
         document.getElementById("dica").src = this.dicaSRC
     }
     criaImagemResposta() {
-        return `<img class="draggable" draggable="true" id="${this.id}" src="${this.respostaSRC}">`
+        return `<img class="draggable" draggable="false" id="${this.id}" src="${this.respostaSRC}">`
     }
     mostraRespostaCorreta() {
         const imagem = this.criaImagemResposta()
