@@ -1,3 +1,4 @@
+import './scriptDaPaginaInicial.js';
 import { listaDeLivros } from './listaDeLivros.js';
 const jogoFinalizado = new JogoFinalizado()
 const dadosDoJogoFinalizado = jogoFinalizado.pegaDadosDoJogoFinalizado()
@@ -26,45 +27,12 @@ if (!!dadosSalvos.numerosAleatoriosJaSorteados) {
     }
   }
 }
-// X-X-X-X-X-X-X-X-X-X-X- PÁGINA 1-X-X-X-X-X-X-X-X-X-X-X
-function clicarVT() {
-  window.scrollTo(0, 0)
-  document.getElementById("pagina1").style.display = "none"
-  document.getElementById("velho-testamento").style.display = "grid"
-}
-function clicarNT() {
-  window.scrollTo(0, 0)
-  document.getElementById("pagina1").style.display = "none"
-  document.getElementById("novo-testamento").style.display = "grid"
-}
-function clicarAP() {
-  window.scrollTo(0, 0)
-  document.getElementById("pagina1").style.display = "none"
-  document.getElementById("apocrifos").style.display = "grid"
-}
-function clicarRetornar() {
-  window.scrollTo(0, 0)
-  document.getElementById("velho-testamento").style.display = "none"
-  document.getElementById("novo-testamento").style.display = "none"
-  document.getElementById("apocrifos").style.display = "none"
-  document.getElementById("pagina1").style.display = "grid"
-}
-function clicarStart() {
-  window.scrollTo(0, 0)
+if (window.location.pathname.endsWith("/pagina2.html")) {
   document.getElementById("pagina1").style.display = "none"
   document.getElementById("pagina2").style.display = "grid"
   cronometro.iniciaCronometro()
-  // sorteiaCardDaVez()
-  // botaoDispenserCards.bloqueiaBotao()
 }
 
-// Disponibiliza funções no escopo global para uso no HTML
-window.clicarVT = clicarVT;
-window.clicarNT = clicarNT;
-window.clicarAP = clicarAP;
-window.clicarRetornar = clicarRetornar;
-window.clicarStart = clicarStart;
-// Adicione outras funções chamadas diretamente pelo HTML, se necessário
 
 // X-X-X-X-X-X-X-X-X-X-X- PÁGINA 2 -X-X-X-X-X-X-X-X-X-X-X
 const livro = document.getElementById("livro")
