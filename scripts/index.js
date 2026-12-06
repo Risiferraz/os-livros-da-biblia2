@@ -43,7 +43,7 @@ livro.addEventListener("click", () => {
     const inputNomeDoLivro = document.getElementById("nome-do-livro")
     if (inputNomeDoLivro) {
       inputNomeDoLivro.disabled = false
-      inputNomeDoLivro.focus()
+      // inputNomeDoLivro.focus()
     }
   }
 })
