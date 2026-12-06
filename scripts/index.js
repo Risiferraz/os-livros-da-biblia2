@@ -27,11 +27,8 @@ if (!!dadosSalvos.numerosAleatoriosJaSorteados) {
     }
   }
 }
-if (window.location.pathname.endsWith("/pagina2.html")) {
-  document.getElementById("pagina1").style.display = "none"
-  document.getElementById("pagina2").style.display = "grid"
-  cronometro.iniciaCronometro()
-}
+document.getElementById("pagina2").style.display = "grid"
+cronometro.iniciaCronometro()
 
 
 // X-X-X-X-X-X-X-X-X-X-X- PÁGINA 2 -X-X-X-X-X-X-X-X-X-X-X
