@@ -251,24 +251,18 @@ h2 {
 
 #container-dicas {
     grid-area: 4 / 3 / span 1 / span 2;
-    position: relative;
+    box-sizing: border-box;
     border: solid 1px #30250b;
     box-shadow: rgba(0, 0, 0, 0.8) 5px 5px;
     height: 95%;
     margin: 0 15%;
-}
-
-.dica {
-    width: 100%;
-    display: none;
-    position: absolute;
-    top: 50%;
-    transform: translate(0%, -50%);
-}
-
-.dica:hover {
-    transform: translateY(-50%) scale(130%);
-    transform-origin: right center;
+    padding: 0.4rem 0.5rem;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    color: #30250b;
+    font-family: "Cormorant Garamond", "Palatino Linotype", serif;
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+    line-height: 1.2;
 }
 
 #obs4 {

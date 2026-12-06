@@ -1,5 +1,6 @@
 import './scriptDaPaginaInicial.js';
 import { listaDeLivros } from './listaDeLivros.js';
+import { relacaoDeDica } from './RelacaoDeDica.js';
 const jogoFinalizado = new JogoFinalizado()
 const dadosDoJogoFinalizado = jogoFinalizado.pegaDadosDoJogoFinalizado()
 if (!!dadosDoJogoFinalizado) {//se tem dados do jogo finalizado - se não tem = false, se não não tem = true
@@ -50,13 +51,13 @@ livro.addEventListener("click", () => {
 
 document.getElementById("botao-despenser-dicas")
   .addEventListener("click", () => {
-    document.getElementById("dica").style.display = "block"
+    if (!livroCorreto || gerenciadorDosLivros.verificaSeEstaHabilitado() || inputDeResposta.disabled) return
+
+    const dica = relacaoDeDica[livroCorreto.id]
+    if (!dica) return
+
+    document.getElementById("container-dicas").textContent = dica
     pontuacao.usandoDica()
-    const container = document.getElementById("container-dicas")
-    if (container) {
-      container.style.border = "none"
-      container.style.boxShadow = "none"
-    }
   })
 
 let livroCorreto = null // Variável global para armazenar o livro correto da vez
@@ -386,11 +387,6 @@ function realizaAcoesDeAcerto(imagem) {
   setTimeout(() => {
     document.getElementById("modal-acerto").checked = false
     gerenciadorDosLivros.habilitaLivroSorteado()
-    const container = document.getElementById("container-dicas")
-    if (container) {
-      container.style.border = "solid 1px #30250b"
-      container.style.boxShadow = "rgba(0, 0, 0, 0.8) 5px 5px"
-    }
   }, 1000)
 }
 
@@ -423,9 +419,4 @@ function passaAVez() {
   }
   livroCorreto.fechaABiblia()
   gerenciadorDosLivros.habilitaLivroSorteado()
-  const container = document.getElementById("container-dicas")
-  if (container) {
-    container.style.border = "solid 1px #30250b"
-    container.style.boxShadow = "rgba(0, 0, 0, 0.8) 5px 5px"
-  }
 }

@@ -1,5 +1,6 @@
 // scripts/opcoesFalsas.js
 // Exporta a constante opcoesFalsas para uso em outros arquivos
+// Opções falsas para incrementar o autocomplete
 
 export const opcoesFalsas = [
   "Abraão",

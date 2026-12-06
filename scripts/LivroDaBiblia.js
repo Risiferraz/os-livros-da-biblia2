@@ -1,9 +1,8 @@
 export class LivroDaBiblia {
-    constructor(testamento, id, src, dicaSRC, respostaSRC) {
+    constructor(testamento, id, src, respostaSRC) {
         this.testamento = testamento
         this.id = id
         this.src = src
-        this.dicaSRC = dicaSRC
         this.respostaSRC = respostaSRC
         this.isHabilitado = true
     }
@@ -15,8 +14,7 @@ export class LivroDaBiblia {
         setTimeout(() => {
             livroElementoHTML.src = this.src + '?t=' + Date.now();
         }, 10);
-        document.getElementById("dica").style.display = "none"
-        document.getElementById("dica").src = this.dicaSRC
+        document.getElementById("container-dicas").textContent = ""
     }
     criaImagemResposta() {
         return `<img class="draggable" draggable="false" id="${this.id}" src="${this.respostaSRC}">`
@@ -42,7 +40,7 @@ export class LivroDaBiblia {
     fechaABiblia() {
         const livroElementoHTML = document.getElementById("livro")
         livroElementoHTML.src = "/imagens/livrofechado.jpg"
-        document.getElementById("dica").style.display = "none"
+        document.getElementById("container-dicas").textContent = ""
     }
     pegaPrimeiraLetra() {
         return this.id.charAt(0).toUpperCase()
