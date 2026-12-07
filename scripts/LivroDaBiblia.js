@@ -40,7 +40,10 @@ export class LivroDaBiblia {
     fechaABiblia() {
         const livroElementoHTML = document.getElementById("livro")
         livroElementoHTML.src = "/imagens/livrofechado.jpg"
-        document.getElementById("container-dicas").textContent = ""
+        const containerDicas = document.getElementById("container-dicas")
+        containerDicas.textContent = ""
+        containerDicas.style.display = ""
+        document.getElementById("botao-despenser-dicas").style.display = ""
     }
     pegaPrimeiraLetra() {
         return this.id.charAt(0).toUpperCase()

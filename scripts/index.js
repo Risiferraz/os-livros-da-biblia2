@@ -50,13 +50,16 @@ livro.addEventListener("click", () => {
 })
 
 document.getElementById("botao-despenser-dicas")
-  .addEventListener("click", () => {
+  .addEventListener("click", (event) => {
     if (!livroCorreto || gerenciadorDosLivros.verificaSeEstaHabilitado() || inputDeResposta.disabled) return
 
     const dica = relacaoDeDica[livroCorreto.id]
     if (!dica) return
 
-    document.getElementById("container-dicas").textContent = dica
+    const containerDicas = document.getElementById("container-dicas")
+    containerDicas.textContent = dica
+    containerDicas.style.display = "flex"
+    event.currentTarget.style.display = "none"
     pontuacao.usandoDica()
   })
 
