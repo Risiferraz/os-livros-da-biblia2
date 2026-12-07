@@ -203,10 +203,10 @@
 
     #pagina2 {
         /* background-color: #d1d356; */
-        grid-template-rows: 10vh 30vh 11vh 14vh 10vh 6vh 19vh;
+        grid-template-rows: 10vh 30vh 11vh minmax(14vh, max-content) 10vh 6vh 19vh;
         grid-template-columns: 30% 20% 34% 16%;
         width: 100vw;
-        height: 100vh;
+        min-height: 100vh;
         margin: 0;
     }
 

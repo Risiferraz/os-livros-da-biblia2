@@ -390,7 +390,7 @@ function realizaAcoesDeAcerto(imagem) {
   setTimeout(() => {
     document.getElementById("modal-acerto").checked = false
     gerenciadorDosLivros.habilitaLivroSorteado()
-  }, 1000)
+  }, 2000)
 }
 
 function verificaFimDeJogo() {

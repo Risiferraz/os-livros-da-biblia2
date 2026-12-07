@@ -22,12 +22,12 @@ body {
     display: none;
     position: relative;
     max-width: 600px;
-    height: 100dvh;
+    min-height: 100dvh;
     margin: auto;
     padding: 0 2%;
     background-color: #e0c282;
     grid-template-columns: 30% 20% 30% 20%;
-    grid-template-rows: 33dvh 9dvh 9dvh 13dvh 9dvh 7dvh 20dvh;
+    grid-template-rows: 33dvh 9dvh 9dvh minmax(13dvh, max-content) 9dvh 7dvh 20dvh;
 }
 
 #livros-da-biblia {
@@ -57,8 +57,8 @@ body {
     font-family: "Cormorant Garamond", "Palatino Linotype", serif;
     color: rgb(18, 18, 18);
     font-style: oblique;
-    font-size: 20px;
-    line-height: 1.5rem;
+    font-size: 1.2em;
+    line-height: 1.2em;
     text-align: justify;
     margin-top: auto;
     margin-bottom: auto;
@@ -99,8 +99,8 @@ h2 {
     font-family: "Cormorant Garamond", "Palatino Linotype", serif;
     color: rgb(18, 18, 18);
     font-style: oblique;
-    font-size: 20px;
-    line-height: 1.5rem;
+    font-size: 1.2em;
+    line-height: 1.2em;
     padding: 2% 0 0 4%;
 }
 
@@ -124,7 +124,7 @@ h2 {
     border-radius: 5px;
     font-family: Anton, Impact, 'Arial Narrow Bold', sans-serif;
     color: rgb(18, 18, 18);
-    font-size: 5.2vw;
+    font-size: 2.5em;
     line-height: normal;
     letter-spacing: 2px;
 }
@@ -174,7 +174,9 @@ h2 {
 
 #nome-autocomplete {
     grid-area: 5 / 1 / span 1 / span 2;
+    width: 100%;
     margin: auto;
+    padding-left: 5%;
     z-index: 2;
 }
 
@@ -293,8 +295,8 @@ h2 {
     font-family: "Cormorant Garamond", "Palatino Linotype", serif;
     color: rgb(18, 18, 18);
     font-style: oblique;
-    font-size: 18px;
-    line-height: 1.3rem;
+    font-size: 1.2em;
+    line-height: 1.2em;
     padding: 1% 4%;
 }
 
