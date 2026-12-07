@@ -156,14 +156,15 @@ h2 {
     grid-area: 4 / 1 / span 1 / span 4;
     width: auto;
     margin: 2% auto;
+    padding: 2%;
     background-color: rgb(182, 114, 13);
     border: ridge 7px rgb(18, 18, 18);
     border-radius: 5px;
     font-family: "Cormorant Garamond", "Palatino Linotype", serif;
     color: rgb(18, 18, 18);
     font-style: italic;
-    font-size: 4.5cqw;
     font-size: 1.8em;
+    /* font-size: clamp(26px, 4cqw, 30px); */
     line-height: normal;
     align-items: center;
     text-align: center;
