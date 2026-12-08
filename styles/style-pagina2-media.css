@@ -63,6 +63,10 @@
         width: 100%;
     }
 
+    h2 {
+        font-size: 1.4em;
+    }
+
     #container-dicas {
         width: 100%;
         font-size: 1.5em;
