@@ -5,9 +5,10 @@ class BotaoSair {
         this.html.addEventListener("click",() => this.salvaESai())
     }
     salvaESai() {
-        alert("SALVANDO E SAINDO")
+        alert("Ao sair, sua pontuação atual será salva e, ao retornar ao jogo, você poderá continuar de onde parou.")
         const dadosSalvosJson = this.gerenciadorDeSave.atualizaDadosDoSave()
         window.localStorage.setItem("dadosSalvos", dadosSalvosJson)
+        window.location.assign("./index.html")
     }
     pegaDadosSalvos() {
         const dadosSalvosJson=(!!window.localStorage.getItem("dadosSalvos"))?window.localStorage.getItem("dadosSalvos"):0

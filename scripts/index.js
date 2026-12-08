@@ -13,8 +13,8 @@ let listaDeNumerosAleatoriosJaSorteados = []
 const listaDeLivrosJaAcertados = []
 let ultimoNumeroSorteado = 999
 const gerenciadorDeErros = new GerenciadorDeErros()
-const gerenciadorDosLivros = new GerenciadorDosLivros()
 const botaoSair = new BotaoSair()
+const gerenciadorDosLivros = new GerenciadorDosLivros(botaoSair)
 const dadosSalvos = botaoSair.pegaDadosSalvos()
 pontuacao.setPontuacaoDoJogadorSalva(dadosSalvos.pontuacao)
 cronometro.setTempo(dadosSalvos.tempoGasto)

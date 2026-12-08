@@ -1,8 +1,8 @@
 // listaDeLivros removida daqui, está apenas em index.js
 class GerenciadorDosLivros {
-    constructor(){
+    constructor(botaoSalvarSair){
         this.isHabilitado = true
-        this.botaoSalvarSair = new BotaoSair()
+        this.botaoSalvarSair = botaoSalvarSair
     }
     habilitaLivroSorteado() {
         this.isHabilitado = true
