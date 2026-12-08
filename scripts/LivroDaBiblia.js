@@ -38,6 +38,7 @@ export class LivroDaBiblia {
         return this.testamento == testamento
     }
     fechaABiblia() {
+        document.getElementById("pagina2").classList.remove("livro-aberto")
         const livroElementoHTML = document.getElementById("livro")
         livroElementoHTML.src = "/imagens/livrofechado.jpg"
         const containerDicas = document.getElementById("container-dicas")

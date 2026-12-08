@@ -38,6 +38,7 @@
 
     #obs2 {
         grid-area: 2 / 1 / span 2 / span 3;
+        display: block;
         padding: 1% 8% 0 4%;
         font-size: 1.4em;
         line-height: 1.1em;
@@ -57,10 +58,14 @@
 
     #Marcatempo {
         width: 100%;
+        height: auto;
+        padding: 2%;
     }
 
     #Marcapontuacao {
         width: 100%;
+        height: auto;
+        padding: 2%;
     }
 
     h2 {
@@ -84,4 +89,9 @@
         margin: auto 0 auto 15%;
     }
 
+    #sair-salvar {
+        width: 100%;
+        height: auto;
+        padding: 3%;
+    }
 }
