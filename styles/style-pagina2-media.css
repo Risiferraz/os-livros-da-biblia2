@@ -1,7 +1,28 @@
-@media screen and (max-height: 860px) {
-
-}
+@media screen and (max-height: 860px) {}
 
 @media screen and (max-width: 578px) {
+
+    #obs2 {
+        grid-area: 2 / 1 / span 2 / span 3;
+        padding: 1% 8% 0 4%;
+        font-size: 1.4em;
+    }
+
+    #obs3 {
+        grid-area: 2 / 1 / span 2 / span 3;
+        padding: 2% 8% 0 4%;
+        font-size: 1.4em;
+        color: brown;
+        display: none;
+        font-weight: bold;
+    }
+
+    #pagina2.livro-aberto #obs2 {
+        display: none;
+    }
+
+    #pagina2.livro-aberto #obs3 {
+        display: block;
+    }
 
 }

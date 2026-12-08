@@ -40,6 +40,7 @@ livro.addEventListener("click", () => {
 
     sorteiaLivroDaVez()
     gerenciadorDosLivros.bloqueiaLivroSorteado()
+    document.getElementById("pagina2").classList.add("livro-aberto")
     // Habilita o input quando o livro é clicado
     const inputNomeDoLivro = document.getElementById("nome-do-livro")
     if (inputNomeDoLivro) {
