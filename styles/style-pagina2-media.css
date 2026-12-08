@@ -1,20 +1,31 @@
 @media screen and (max-height: 860px) {}
 
-@media screen and (max-width: 578px) {
-
+@media screen and (max-width: 578px) and (prefers-reduced-motion: no-preference) {
     #obs2 {
-        grid-area: 2 / 1 / span 2 / span 3;
-        padding: 1% 8% 0 4%;
-        font-size: 1.4em;
+        animation: cor-obs2 2s ease-in-out 3;
+    }
+
+    @keyframes cor-obs2 {
+        50% {
+            color: #cf0404;
+        }
     }
 
     #obs3 {
-        grid-area: 2 / 1 / span 2 / span 3;
-        padding: 2% 8% 0 4%;
-        font-size: 1.4em;
-        color: brown;
-        display: none;
-        font-weight: bold;
+        animation: cor-obs3 2s ease-in-out 3;
+    }
+
+    @keyframes cor-obs3 {
+        50% {
+            color: #cf0404;
+        }
+    }
+}
+
+@media screen and (max-width: 578px) {
+
+    #pagina2 {
+        grid-template-columns: 30% 20% 33% 17%;
     }
 
     #pagina2.livro-aberto #obs2 {
@@ -23,6 +34,50 @@
 
     #pagina2.livro-aberto #obs3 {
         display: block;
+    }
+
+    #obs2 {
+        grid-area: 2 / 1 / span 2 / span 3;
+        padding: 1% 8% 0 4%;
+        font-size: 1.4em;
+        line-height: 1.1em;
+        color: rgb(2, 2, 189);
+    }
+
+    #obs3 {
+        grid-area: 2 / 1 / span 2 / span 3;
+        padding: 0 7% 0 4%;
+        font-size: 1.3em;
+        line-height: 1.2em;
+        font-weight: bold;
+        color: rgb(5, 76, 56);
+        display: none;
+        align-self: center;
+    }
+
+    #Marcatempo {
+        width: 100%;
+    }
+
+    #Marcapontuacao {
+        width: 100%;
+    }
+
+    #container-dicas {
+        width: 100%;
+        font-size: 1.5em;
+        line-height: 1.2em;
+    }
+
+    #seta1 {
+        width: 30px;
+        height: 30px;
+    }
+
+    #despenser-livros {
+        width: 80%;
+        height: 70%;
+        margin: auto 0 auto 15%;
     }
 
 }
