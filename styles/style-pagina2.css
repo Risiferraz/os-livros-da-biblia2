@@ -107,7 +107,8 @@ h2 {
 #Marcapontuacao {
     grid-area: 3 / 4 / span 1 / span 1;
     background-color: rgb(182, 114, 13);
-    width: 80%;
+    width: 85px;
+    height: 70px;
     margin: auto;
     padding: 4%;
     text-align: center;
