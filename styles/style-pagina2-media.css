@@ -26,6 +26,7 @@
 
     #pagina2 {
         grid-template-columns: 30% 20% 33% 17%;
+        grid-template-rows: 33dvh 10dvh 10dvh minmax(14dvh, max-content) 10dvh;
     }
 
     #pagina2.livro-aberto #obs2 {
@@ -40,8 +41,8 @@
         grid-area: 2 / 1 / span 2 / span 3;
         display: block;
         padding: 1% 8% 0 4%;
-        font-size: 1.4em;
-        line-height: 1.1em;
+        font-size: 1.3em;
+        line-height: 1.2em;
         color: rgb(2, 2, 189);
     }
 
@@ -93,5 +94,17 @@
         width: 100%;
         height: auto;
         padding: 3%;
+    }
+
+    #obs4 {
+        display: none;
+    }
+
+    #at {
+        display: none;
+    }
+
+    #nt {
+        display: none;
     }
 }

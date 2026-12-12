@@ -184,7 +184,7 @@ h2 {
 #nome-do-livro {
     background-image: url("/imagens/input.jpg");
     background-size: cover;
-    font: normal 18px "Swis721 BlkEx BT", Arial;
+    font: normal 18px Anton, Impact, Arial, sans-serif;
     color: rgb(18, 18, 18);
     width: 95%;
     margin: 1% auto;
@@ -199,7 +199,7 @@ h2 {
 #nome-do-livroautocomplete-list div {
     background-color: white;
     border: 1px black solid;
-    font: normal 18px Impact, Arial;
+    font: normal 18px Anton, Impact, Arial, sans-serif;
     color: rgb(18, 18, 18);
     margin: 2px 0;
     text-align: center;
@@ -211,7 +211,7 @@ h2 {
 #nome-do-livroautocomplete-list div:hover {
     background-color: rgb(248, 227, 108);
     cursor: pointer;
-    font: normal 16px "Swis721 BlkEx BT", Arial;
+    font: normal 16px Anton, Impact, Arial, sans-serif;
     color: rgb(18, 18, 18);
     margin: 1% auto;
     text-align: center;
@@ -223,7 +223,7 @@ h2 {
 #nome-do-livroautocomplete-list div.desabilitado {
     background-color: #ceb379;
     border-style: none;
-    font: normal 17px "Swis721 BdCnOul Bt", Impact, Arial;
+    font: normal 17px Anton, Impact, Arial, sans-serif;
     color: rgba(115, 102, 36, 0.7);
     margin: 1% auto;
     text-align: center;
