@@ -73,14 +73,19 @@ const TEMPO_PARA_APARECER_ERRADO = 2000
 inputDeResposta.value = ""
 inputDeResposta.disabled = true // Garante que o input inicia desabilitado
 
-// Função centralizada para definir tamanho de fonte baseado no texto
+const medidorDeFonte = document.createElement("canvas").getContext("2d")
+
 function defineTamanhoFonte(texto) {
-  const textoNormalizado = texto.trim().toLowerCase()
-  const tamanho = texto.trim().length
-  if (tamanho >= 12) return "22px"
-  if (tamanho >= 10) return "23px"
-  if (tamanho >= 7) return "24px"
-  return "24px"
+  const estilo = getComputedStyle(inputDeResposta)
+  const largura = inputDeResposta.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight)
+  if (largura <= 0) return ""
+
+  // Limita os nomes curtos e reserva espaço nas laterais para os mais longos.
+  const limite = Math.min(32, largura / 8)
+  medidorDeFonte.font = `${estilo.fontWeight} 100px ${estilo.fontFamily}`
+  const medida = medidorDeFonte.measureText(texto.toUpperCase()).width
+  const tamanho = medida ? Math.min(limite, largura * 0.94 * 100 / medida) : limite
+  return `${Math.floor(tamanho * 10) / 10}px`
 }
 
 // Função para definir família de fonte baseado no texto
@@ -110,23 +115,34 @@ function sorteiaLivroDaVez() {
     if (inputNomeDoLivro) {
       inputNomeDoLivro.disabled = true
       inputNomeDoLivro.value = ""
+      ajustaFonteDaResposta()
     }
     // listaDeNumerosAleatoriosJaSorteados.push(numeroAleatorio);
   }
 }
-inputDeResposta.addEventListener('keyup', event => {
-  const valorDigitado = event.target.value
-})
+function ajustaFonteDaResposta() {
+  const texto = inputDeResposta.value
+  inputDeResposta.style.fontFamily = texto ? defineFamiliaFonte(texto) : ""
+  inputDeResposta.style.fontSize = defineTamanhoFonte(texto)
+}
+
+inputDeResposta.addEventListener("input", ajustaFonteDaResposta)
+let ultimaLarguraDoCampo
+new ResizeObserver(([campo]) => {
+  if (campo.contentRect.width === ultimaLarguraDoCampo) return
+  ultimaLarguraDoCampo = campo.contentRect.width
+  ajustaFonteDaResposta()
+}).observe(inputDeResposta)
+document.fonts.ready.then(ajustaFonteDaResposta)
+
 function verificaSeAcertou() {
   const resposta = inputDeResposta.value
+  ajustaFonteDaResposta()
   const r = resposta.trim().toLowerCase()
   if (livroCorreto.isRespostaCerta(resposta)) { // Se a resposta estiver certa
     listaDeNumerosAleatoriosJaSorteados.push(ultimoNumeroSorteado); // Adiciona o número do livro sorteado à lista de números já sorteados
     document.getElementById("numeros-de-livros-salvos").textContent = listaDeNumerosAleatoriosJaSorteados.join(",")
     inputDeResposta.style.color = "rgb(1, 21, 86)" // cor: azul marinho
-    inputDeResposta.style.fontFamily = defineFamiliaFonte(resposta)
-    const fontSize = defineTamanhoFonte(resposta)
-    inputDeResposta.style.fontSize = fontSize
     livroCorreto.mostraRespostaCorreta()
     pontuacao.adicionaPontuacaoCorreta()
     gerenciadorDeErros.zerarQuantidadeDeErros()
@@ -134,17 +150,15 @@ function verificaSeAcertou() {
   }
   else {
     inputDeResposta.style.color = "#ff0000"//cor: vermelho
-    inputDeResposta.style.fontFamily = defineFamiliaFonte(resposta)
-    inputDeResposta.style.fontSize = defineTamanhoFonte(resposta)
     setTimeout(() => acoesParaRespostaErrada(), TEMPO_PARA_APARECER_ERRADO)
   }
 }
 
 function acoesParaRespostaErrada() { // Ações a serem feitas após o tempo de resposta errada
   inputDeResposta.style.color = "#000000"//cor:preto
-  inputDeResposta.style.fontSize = "22px" // Tamanho padrão
   const primeiraLetra = livroCorreto.pegaPrimeiraLetra() // Pega a primeira letra do livro correto
   inputDeResposta.value = "" // Limpa o input
+  ajustaFonteDaResposta()
   gerenciadorDeErros.adicionaErro() // Adiciona 1 erro ao gerenciador de erros
   if (gerenciadorDeErros.isPassarAVez()) { // Se atingiu o limite de erros para passar a vez
     gerenciadorDeErros.zerarQuantidadeDeErros()
@@ -386,6 +400,7 @@ function realizaAcoesDeAcerto(imagem) {
   imagem.remove()
   inputDeResposta.value = ""
   inputDeResposta.disabled = true
+  ajustaFonteDaResposta()
   verificaFimDeJogo()
   document.getElementById("modal-acerto").checked = true
   setTimeout(() => {

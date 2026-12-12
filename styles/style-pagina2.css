@@ -166,6 +166,7 @@ h2 {
     font-style: italic;
     font-size: 1.8em;
     /* font-size: clamp(26px, 4cqw, 30px); */
+    font-weight: bold;
     line-height: normal;
     align-items: center;
     text-align: center;
@@ -239,6 +240,7 @@ h2 {
 }
 
 #despenser-livros {
+    container-type: size;
     grid-area: 5 / 3 / span 1 / span 2;
     border: solid 1px #30250b;
     box-shadow: rgba(0, 0, 0, 0.8) 5px 5px;
@@ -267,8 +269,9 @@ h2 {
 }
 
 .draggable {
-    width: 55px;
-    height: 160px;
+    /* A rotação de 90 graus inverte os eixos do livro. */
+    width: 100cqh;
+    height: 100cqw;
     position: absolute;
     transform: rotate(90deg);
     touch-action: none;
