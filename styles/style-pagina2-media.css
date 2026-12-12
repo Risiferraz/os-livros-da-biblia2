@@ -33,7 +33,7 @@
         display: none;
     }
 
-    #pagina2.livro-aberto #obs3 {
+    #pagina2.livro-aberto:not(.nome-acertado) #obs3 {
         display: block;
     }
 
@@ -46,7 +46,7 @@
         color: rgb(2, 2, 189);
     }
 
-    #obs3 {
+    #obs3, #obs4 {
         grid-area: 2 / 1 / span 2 / span 3;
         padding: 0 7% 0 4%;
         font-size: 1.3em;
@@ -96,15 +96,4 @@
         padding: 3%;
     }
 
-    #obs4 {
-        display: none;
-    }
-
-    #at {
-        display: none;
-    }
-
-    #nt {
-        display: none;
-    }
 }

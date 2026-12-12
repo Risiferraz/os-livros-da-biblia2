@@ -19,7 +19,12 @@ export class LivroDaBiblia {
     criaImagemResposta() {
         return `<img class="draggable" draggable="false" id="${this.id}" src="${this.respostaSRC}">`
     }
+    mostraEscolhaDeTestamento() {
+        document.getElementById("pagina2").classList.add("nome-acertado")
+    }
+
     mostraRespostaCorreta() {
+        this.mostraEscolhaDeTestamento()
         const imagem = this.criaImagemResposta()
         document.getElementById('despenser-livros').innerHTML = imagem//gerando um html no javascript dentro do despenser-livros
     }
@@ -38,7 +43,7 @@ export class LivroDaBiblia {
         return this.testamento == testamento
     }
     fechaABiblia() {
-        document.getElementById("pagina2").classList.remove("livro-aberto")
+        document.getElementById("pagina2").classList.remove("livro-aberto", "nome-acertado")
         const livroElementoHTML = document.getElementById("livro")
         livroElementoHTML.src = "/imagens/livrofechado.jpg"
         const containerDicas = document.getElementById("container-dicas")

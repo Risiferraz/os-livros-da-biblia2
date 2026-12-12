@@ -292,12 +292,12 @@
 
     #mensagem-final {
         grid-template-rows: 16% 11% 11% auto;
-        width: 100vw;
+        width: 100%;
     }
 
     #mensagem-de-erro,
     #mensagem-de-acerto {
-        width: 90vw;
+        width: 90%;
         max-width: 400px;
         height: auto;
     }
@@ -321,6 +321,10 @@
 /* COR AZUL CELESTE Smartphones - TELAS DE 361 ATÉ 393PX */
 
 @media screen and (max-width: 393px) {
+    #mensagem-de-erro,
+    #mensagem-de-acerto {
+        width: 90%;
+    }
 
     #pagina1 {
         background-color: #4b71b8;

@@ -27,7 +27,7 @@ body {
     padding: 0 2%;
     background-color: #e0c282;
     grid-template-columns: 30% 20% 30% 20%;
-    grid-template-rows: 33dvh 9dvh 9dvh minmax(13dvh, max-content) 9dvh 7dvh 20dvh;
+    grid-template-rows: 33dvh 9dvh 9dvh minmax(13dvh, max-content) 9dvh auto;
 }
 
 #livros-da-biblia {
@@ -94,7 +94,7 @@ h2 {
     text-align: center;
 }
 
-#obs3 {
+#obs3, #obs4 {
     grid-area: 3 / 1 / span 1 / span 3;
     font-family: "Cormorant Garamond", "Palatino Linotype", serif;
     color: rgb(18, 18, 18);
@@ -294,21 +294,32 @@ h2 {
     margin: auto 38%;
 }
 
-#obs4 {
+#obs4, #testamentos, #at, #nt,
+#pagina2.nome-acertado #obs3 {
+    display: none;
+}
+
+#pagina2.nome-acertado #obs4,
+#pagina2.nome-acertado #at,
+#pagina2.nome-acertado #nt {
+    display: block;
+}
+
+#testamentos {
     grid-area: 6 / 1 / span 1 / span 4;
-    font-family: "Cormorant Garamond", "Palatino Linotype", serif;
-    color: rgb(18, 18, 18);
-    font-style: oblique;
-    font-size: 1.2em;
-    line-height: 1.2em;
-    padding: 1% 4%;
+    grid-template-columns: 1fr 1fr;
+    height: 20dvh;
+}
+
+#pagina2.nome-acertado #testamentos {
+    display: grid;
 }
 
 .caixa-dropped {
     border: solid 1px #30250b;
     box-shadow: rgba(0, 0, 0, 0.8) 5px 5px;
     margin: 0 auto 2% auto;
-    width: 210px;
+    width: min(90%, 210px);
     height: 90%;
 
 }
@@ -318,14 +329,6 @@ h2 {
     box-shadow: rgba(0, 0, 0, 0.8) 5px 5px;
     background-color: rgb(182, 114, 13);
     transform: scale(1.05);
-}
-
-#at {
-    grid-area: 7 / 1 / span 1 / span 2;
-}
-
-#nt {
-    grid-area: 7 / 3 / span 1 / span 2;
 }
 
 #img-cx-nt {
