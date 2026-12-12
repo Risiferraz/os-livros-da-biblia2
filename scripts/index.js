@@ -88,18 +88,6 @@ function defineTamanhoFonte(texto) {
   return `${Math.floor(tamanho * 10) / 10}px`
 }
 
-// Função para definir família de fonte baseado no texto
-function defineFamiliaFonte(texto) {
-  const textoNormalizado = texto.trim().toLowerCase()
-  const tamanho = texto.trim().length
-  // Usa Impact para Deuteronômio, Tessalonicenses e palavras com 12+ letras
-  if (textoNormalizado === "deuteronomio") return "Impact, Arial"
-  if (textoNormalizado === "1tessalonicenses" || textoNormalizado === "2tessalonicenses") return "Impact, Arial"
-  if (tamanho >= 9) return "Impact, Arial"
-  // Usa Swis721 BlkEx BT para os demais
-  return "'Swis721 BlkEx BT', Arial"
-}
-
 function sorteiaLivroDaVez() {
   const numeroAleatorio = Math.floor(Math.random() * listaDeLivros.length)
   if (listaDeNumerosAleatoriosJaSorteados.includes(numeroAleatorio)) {
@@ -122,7 +110,6 @@ function sorteiaLivroDaVez() {
 }
 function ajustaFonteDaResposta() {
   const texto = inputDeResposta.value
-  inputDeResposta.style.fontFamily = texto ? defineFamiliaFonte(texto) : ""
   inputDeResposta.style.fontSize = defineTamanhoFonte(texto)
 }
 
