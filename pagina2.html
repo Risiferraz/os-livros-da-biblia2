@@ -11,40 +11,44 @@
 
 <body>
     <div id="pagina2">
-        <div id="obs2">
-            A figura acima representa um dos livros da Bíblia.<br>
-            Clique na figura e leia o versículo que aparecerá nele.<br>
-            Em que livro da Bíblia está escrito esse versículo?
+        <div id="observacoes">
+            <p id="obs1">
+                A figura acima representa um dos livros da Bíblia.
+                Clique na figura e leia o versículo que aparecerá nele.
+            </p>
+            <p id="obs2">
+                Em que livro da Bíblia está escrito esse versículo? Você já sabe?
+                Se sim, digite o nome do livro abaixo. Não sabe? Clique em "Dicas"!
+            </p>
+            <p id="obs3">
+                Já sabe em que parte da Bíblia fica esse livro? Digite o nome do livro abaixo.
+                Se ainda estiver difícil, clique no livro acima para passar a vez.
+            </p>
+            <p id="obs4">
+                Arraste a imagem do livro e solte-a no testamento correspondente.
+            </p>
         </div>
-        <div id="Marcatempo">
-            <h5>TEMPO:</h5>
-            <h2 id="cronometro">00:00</h2>
-        </div>
+
         <div id="livros-da-biblia">
             <img id="livro" src="/imagens/livrofechado.jpg" onclick="passaAVez()">
             <p id="nome-livro"></p>
         </div>
-        <div id="obs3">
-            Você sabe onde está este versículo? Digite o nome do livro abaixo. Não sabe? Clique em "Dicas"!
-            Se ainda estiver difícil, clique no livro acima para passar a vez.
+
+        <button type="button" id="botao-despenser-dicas" aria-label="Dica"
+            aria-controls="container-dicas">DICAS</button>
+
+        <div id="container-dicas" aria-live="polite">
+            <h1>DICA:</h1>
+            <p id="texto-dica"></p>
         </div>
-        <div id="Marcapontuacao">
-            <h5>PONTOS:</h5>
-            <h2 id="indicador">00</h2>
-        </div>
-        <button type="button" id="botao-despenser-dicas" class="flash-effect-tip" aria-label="Dica" aria-controls="container-dicas">DICAS</button>
-        <!-- <img id="seta2" src="/imagens/icone-seta.png"> -->
-        <div id="container-dicas" aria-live="polite" class="flash-effect-tip"></div>
+
         <div id="nome-autocomplete">
             <input type="text" id="nome-do-livro" maxlength="18" disabled />
         </div>
         <img id="seta1" src="/imagens/icone-seta.png">
         <div id="despenser-livros">
         </div>
-        <button type="button" id="sair-salvar">SALVAR<br>E SAIR</button>
-        <div id="obs4">
-            Em que parte da Bíblia fica esse livro? Arraste a imagem do livro e solte-a no testamento correspondente.
-        </div>
+
         <div id="testamentos">
             <div class="caixa-dropped" id="at">
                 <img id="img-cx-at" src="/imagens/velho-testamento.png">
@@ -53,6 +57,17 @@
                 <img id="img-cx-nt" src="/imagens/novo-testamento.png">
             </div>
         </div>
+
+        <div id="Marcatempo">
+            <h5>TEMPO:</h5>
+            <h2 id="cronometro">00:00</h2>
+        </div>
+        <div id="Marcapontuacao">
+            <h5>PONTOS:</h5>
+            <h2 id="indicador">00</h2>
+        </div>
+        <button type="button" id="sair-salvar">SALVAR<br>E SAIR</button>
+
         <!--ABAIXO MENSAGENS TEMPORÁRIAS-->
         <div id="dica-bonus"></div>
 

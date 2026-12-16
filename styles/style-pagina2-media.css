@@ -1,8 +1,9 @@
 @media screen and (max-height: 860px) {}
 
 @media screen and (max-width: 578px) and (prefers-reduced-motion: no-preference) {
-    #obs2 {
-        animation: cor-obs2 2s ease-in-out 3;
+    #pagina2.livro-aberto #obs2 {
+        animation: entrada-obs2 250ms ease-out 1s backwards,
+                   cor-obs2 2s ease-in-out 1s 3;
     }
 
     @keyframes cor-obs2 {
@@ -29,17 +30,8 @@
         grid-template-rows: 34dvh 13dvh 13dvh minmax(14dvh, max-content) 10dvh
     }
 
-    #pagina2.livro-aberto #obs2 {
-        display: none;
-    }
-
-    #pagina2.livro-aberto:not(.nome-acertado) #obs3 {
-        display: block;
-    }
-
     #obs2 {
         grid-area: 2 / 1 / span 2 / span 3;
-        display: block;
         padding: 1% 8% 0 4%;
         font-size: 1.3em;
         line-height: 1.2em;

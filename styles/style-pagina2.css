@@ -26,7 +26,7 @@ body {
     padding: 0 2%;
     background-color: #e0c282;
     grid-template-columns: 30% 20% 30% 20%;
-    grid-template-rows: 36dvh 9dvh minmax(13dvh, max-content) 9dvh auto 9dvh;
+    /* grid-template-rows: 36dvh auto minmax(13dvh, max-content) 9dvh auto 9dvh; */
     height: 100vh;
 }
 
@@ -52,32 +52,87 @@ body {
     position: absolute;
 }
 
-#obs2 {
+#observacoes {
     grid-area: 2 / 1 / span 1 / span 4;
     font-family: "Cormorant Garamond", "Palatino Linotype", serif;
+    width: auto;
+    margin: 2% auto;
+    background-color: rgb(182, 114, 13);
+    border: ridge 7px rgb(18, 18, 18);
+    border-radius: 5px;
     color: rgb(18, 18, 18);
-    font-style: oblique;
-    font-size: 1.2em;
-    line-height: 1.2em;
-    text-align: justify;
-    margin-top: auto;
-    margin-bottom: auto;
-    padding: 1% 1% 0 4%;
+    font-style: italic;
+    font-size: 1.5em;
+    font-weight: bold;
+    line-height: normal;
+    text-wrap: balance;
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    align-items: center;
 }
 
-#Marcatempo {
-    grid-area: 6 / 1 / span 1 / span 1;
-    background-color: rgb(182, 114, 13);
-    width: 85px;
-    height: 70px;
-    margin: auto;
-    text-align: center;
-    border-radius: 8px;
-    border: solid 4px black;
+#obs2,
+#obs3,
+#obs4 {
+    display: none;
+    padding: 1% 0;
+}
+
+#pagina2.livro-aberto #obs1 {
+    display: none;
+}
+
+#pagina2.livro-aberto #obs2 {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    /* align-items: center; */
+    animation: entrada-obs2 250ms ease-out 1s backwards;
+}
+
+@keyframes entrada-obs2 {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#pagina2.dica-exibida #obs2,
+#pagina2[data-observacao="acerto"] #obs2,
+#pagina2[data-observacao="oculta"] #observacoes {
+    display: none;
+}
+
+#pagina2.dica-exibida:not([data-observacao]) #obs3,
+#pagina2[data-observacao="acerto"] #obs4 {
+    display: flex;
+}
+
+@keyframes mostrar-obs3 {
+    from {
+        visibility: hidden;
+    }
+    to {
+        visibility: visible;
+    }
+}
+
+#pagina2.dica-exibida #observacoes {
+    grid-area: 3 / 1 / span 1 / span 4;
+}
+
+#pagina2.dica-exibida:not([data-observacao]) #observacoes {
+    animation: mostrar-obs3 0s 5s backwards;
+}
+
+h1 {
+    font-family: "Cormorant Garamond", "Palatino Linotype", serif;
+    color: rgb(18, 18, 18);
+    font-size: 0.7em;
+    position: relative;
+    top: 0;
+    text-align: center;
 }
 
 h5 {
@@ -92,30 +147,6 @@ h2 {
     font-size: 25px;
     padding-top: 5px;
     text-align: center;
-}
-
-#obs3,
-#obs4 {
-    grid-area: 2 / 1 / span 1 / span 4;
-    font-family: "Cormorant Garamond", "Palatino Linotype", serif;
-    color: rgb(18, 18, 18);
-    font-style: oblique;
-    font-size: 1.2em;
-    line-height: 1.2em;
-    padding: 2% 0 0 4%;
-    display: none;
-}
-
-#Marcapontuacao {
-    grid-area: 6 / 2 / span 1 / span 1;
-    background-color: rgb(182, 114, 13);
-    width: 85px;
-    height: 70px;
-    margin: auto;
-    padding: 4%;
-    text-align: center;
-    border-radius: 8px;
-    border: solid 4px black;
 }
 
 #botao-despenser-dicas {
@@ -137,26 +168,37 @@ h2 {
     cursor: pointer;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    #observacoes {
+        animation: flash-effect-tip 1s ease infinite;
+    }
+
+    #pagina2.dica-exibida:not([data-observacao]) #observacoes {
+        animation: mostrar-obs3 0s 5s backwards, flash-effect-tip 1s ease infinite;
+    }
+}
+
 .flash-effect-tip {
     animation: flash-effect-tip 1s ease infinite;
 }
 
 @keyframes flash-effect-tip {
     0% {
-        background-color: rgb(182, 114, 13);
+        background-color: var(--cor-base, rgb(182, 114, 13));
     }
 
     50% {
-        background-color: rgb(197, 164, 53);
+        background-color: var(--cor-destaque, rgb(197, 164, 53));
     }
 
     100% {
-        background-color: rgb(182, 114, 13);
+        background-color: var(--cor-base, rgb(182, 114, 13));
     }
 }
 
 #container-dicas {
-    grid-area: 3 / 1 / span 1 / span 4;
+    flex-direction: column;
+    grid-area: 2 / 1 / span 1 / span 4;
     width: auto;
     margin: 2% auto;
     padding: 2%;
@@ -167,9 +209,8 @@ h2 {
     color: rgb(18, 18, 18);
     font-style: italic;
     font-size: 1.8em;
-    /* font-size: clamp(26px, 4cqw, 30px); */
     font-weight: bold;
-    line-height: normal;
+    line-height: 1em;
     align-items: center;
     text-align: center;
     text-wrap: balance;
@@ -187,7 +228,7 @@ h2 {
 #nome-do-livro {
     background-image: url("/imagens/input.jpg");
     background-size: cover;
-    font: normal 18px Anton, Impact, Arial, sans-serif;
+    font: normal 1.3em Anton, Impact, Arial, sans-serif;
     color: rgb(18, 18, 18);
     width: 95%;
     margin: 1% auto;
@@ -202,7 +243,7 @@ h2 {
 #nome-do-livroautocomplete-list div {
     background-color: white;
     border: 1px black solid;
-    font: normal 18px Anton, Impact, Arial, sans-serif;
+    font: normal 1.3em Anton, Impact, Arial, sans-serif;
     color: rgb(18, 18, 18);
     margin: 2px 0;
     text-align: center;
@@ -214,19 +255,19 @@ h2 {
 #nome-do-livroautocomplete-list div:hover {
     background-color: rgb(248, 227, 108);
     cursor: pointer;
-    font: normal 16px Anton, Impact, Arial, sans-serif;
+    /* font: normal 1.6em Anton, Impact, Arial, sans-serif;
     color: rgb(18, 18, 18);
     margin: 1% auto;
     text-align: center;
     border: solid 3px rgb(18, 18, 18);
     text-transform: uppercase;
-    margin: 0;
+    margin: 0; */
 }
 
 #nome-do-livroautocomplete-list div.desabilitado {
     background-color: #ceb379;
     border-style: none;
-    font: normal 17px Anton, Impact, Arial, sans-serif;
+    font: normal 1.3em Anton, Impact, Arial, sans-serif;
     color: rgba(115, 102, 36, 0.7);
     margin: 1% auto;
     text-align: center;
@@ -235,7 +276,7 @@ h2 {
 }
 
 #seta1 {
-    grid-area:4 / 3 / span 1 / span 1;
+    grid-area: 4 / 3 / span 1 / span 1;
     width: 50px;
     height: 50px;
     margin: auto 0;
@@ -253,20 +294,6 @@ h2 {
     justify-content: center;
     align-items: center;
     position: relative;
-}
-
-#sair-salvar {
-    grid-area: 6 / 3 / span 1 / span 2;
-    background: rgb(182, 114, 13);
-    width: 85px;
-    height: 70px;
-    font-size: 1.2em;
-    font-family: Anton, Impact, 'Arial Narrow Bold', sans-serif;
-    border-radius: 8px;
-    border: outset 5px rgb(252, 237, 177);
-    position: relative;
-    margin: auto;
-    z-index: 10;
 }
 
 .draggable {
@@ -313,7 +340,7 @@ h2 {
     background-color: rgb(182, 114, 13);
     transform: scale(1.05);
 }
- 
+
 #img-cx-nt {
     width: 100%;
     height: 100%;
@@ -322,6 +349,48 @@ h2 {
 #img-cx-at {
     width: 100%;
     height: 100%;
+}
+
+#Marcatempo {
+    grid-area: 6 / 1 / span 1 / span 1;
+    background-color: rgb(182, 114, 13);
+    width: 85px;
+    height: 70px;
+    margin: auto;
+    text-align: center;
+    border-radius: 8px;
+    border: solid 4px black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* align-items: center; */
+}
+
+#Marcapontuacao {
+    grid-area: 6 / 2 / span 1 / span 1;
+    background-color: rgb(182, 114, 13);
+    width: 85px;
+    height: 70px;
+    justify-self: end;
+    align-self: center;
+    padding: 4%;
+    text-align: center;
+    border-radius: 8px;
+    border: solid 4px black;
+}
+
+#sair-salvar {
+    grid-area: 6 / 3 / span 1 / span 2;
+    background: rgb(182, 114, 13);
+    width: 85px;
+    height: 70px;
+    font-size: 1.2em;
+    font-family: Anton, Impact, 'Arial Narrow Bold', sans-serif;
+    border-radius: 8px;
+    border: outset 5px rgb(252, 237, 177);
+    position: relative;
+    margin: auto;
+    z-index: 10;
 }
 
 /* MENSAGENS TEMPORÁRIAS */
@@ -348,7 +417,7 @@ h2 {
     opacity: 0;
     visibility: hidden;
     position: absolute;
-    top: 50%;
+    top: 30%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 9999;

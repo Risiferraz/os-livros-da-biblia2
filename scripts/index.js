@@ -14,7 +14,7 @@ const listaDeLivrosJaAcertados = []
 let ultimoNumeroSorteado = 999
 const gerenciadorDeErros = new GerenciadorDeErros()
 const botaoSair = new BotaoSair()
-const gerenciadorDosLivros = new GerenciadorDosLivros(botaoSair)
+const gerenciadorDosLivros = new GerenciadorDosLivros()
 const dadosSalvos = botaoSair.pegaDadosSalvos()
 pontuacao.setPontuacaoDoJogadorSalva(dadosSalvos.pontuacao)
 cronometro.setTempo(dadosSalvos.tempoGasto)
@@ -40,9 +40,7 @@ livro.addEventListener("click", () => {
 
     sorteiaLivroDaVez()
     gerenciadorDosLivros.bloqueiaLivroSorteado()
-    if (window.matchMedia("(max-width: 578px)").matches) {
-      document.getElementById("obs2").style.display = "none"
-    }
+    document.getElementById("pagina2").classList.add("livro-aberto")
     // Habilita o input quando o livro é clicado
     const inputNomeDoLivro = document.getElementById("nome-do-livro")
     if (inputNomeDoLivro) {
@@ -60,8 +58,9 @@ document.getElementById("botao-despenser-dicas")
     if (!dica) return
 
     const containerDicas = document.getElementById("container-dicas")
-    containerDicas.textContent = dica
+    document.getElementById("texto-dica").textContent = dica
     containerDicas.style.display = "flex"
+    document.getElementById("pagina2").classList.add("dica-exibida")
     event.currentTarget.style.display = "none"
     pontuacao.usandoDica()
   })
@@ -116,6 +115,10 @@ function ajustaFonteDaResposta() {
 }
 
 inputDeResposta.addEventListener("input", ajustaFonteDaResposta)
+inputDeResposta.addEventListener("click", () => {
+  const pagina = document.getElementById("pagina2")
+  if (pagina.classList.contains("dica-exibida")) pagina.dataset.observacao = "oculta"
+})
 let ultimaLarguraDoCampo
 new ResizeObserver(([campo]) => {
   if (campo.contentRect.width === ultimaLarguraDoCampo) return
@@ -135,7 +138,15 @@ function verificaSeAcertou() {
     pontuacao.adicionaPontuacaoCorreta()
     gerenciadorDeErros.zerarQuantidadeDeErros()
     listaDeLivrosJaAcertados.push(livroCorreto.id)
-    realizaAcoesDeAcerto()
+    inputDeResposta.disabled = true
+    const imagem = document.createElement("img")
+    imagem.src = livroCorreto.respostaSRC
+    imagem.alt = livroCorreto.id
+    imagem.className = "draggable"
+    imagem.draggable = false
+    despenserLivros.replaceChildren(imagem)
+    document.getElementById("container-dicas").style.display = "none"
+    document.getElementById("pagina2").dataset.observacao = "acerto"
   }
   else {
     inputDeResposta.style.color = "#ff0000"//cor: vermelho
@@ -275,15 +286,123 @@ import { opcoesFalsas } from './opcoesFalsas.js';
 const opcoesParaAutocomplete = listaDeLivros.map(b => b.id).concat(opcoesFalsas);
 autocomplete(document.getElementById("nome-do-livro"), opcoesParaAutocomplete);
 
-function realizaAcoesDeAcerto() {
+const despenserLivros = document.getElementById("despenser-livros")
+let arraste = null
+
+despenserLivros.addEventListener("pointerdown", event => {
+  const imagem = event.target.closest(".draggable")
+  if (!imagem || !livroCorreto || arraste || event.button !== 0) return
+
+  event.preventDefault()
+  imagem.setPointerCapture(event.pointerId)
+  const previa = imagem.cloneNode()
+  previa.removeAttribute("id")
+  previa.className = "livro-em-arraste"
+  previa.setAttribute("aria-hidden", "true")
+  previa.style.width = `${imagem.offsetWidth}px`
+  previa.style.height = `${imagem.offsetHeight}px`
+  document.body.append(previa)
+  imagem.style.opacity = "0"
+  arraste = { imagem, previa, pointerId: event.pointerId, destino: null, quadro: null }
+  atualizaArraste(event)
+})
+
+function encontraDestino(x, y) {
+  return document.elementFromPoint(x, y)?.closest("#at, #nt") ?? null
+}
+
+function destacaDestino(destino) {
+  if (arraste.destino === destino) return
+  arraste.destino?.classList.remove("caixa-dropped-escolha")
+  destino?.classList.add("caixa-dropped-escolha")
+  arraste.destino = destino
+}
+
+function atualizaArraste(event) {
+  arraste.x = event.clientX
+  arraste.y = event.clientY
+  arraste.previa.style.left = `${arraste.x}px`
+  arraste.previa.style.top = `${arraste.y}px`
+  destacaDestino(encontraDestino(arraste.x, arraste.y))
+
+  if (arraste.quadro === null) {
+    arraste.quadro = requestAnimationFrame(rolaDuranteArraste)
+  }
+}
+
+function rolaDuranteArraste() {
+  const margem = 48
+  const distanciaDoFim = window.innerHeight - arraste.y
+  const velocidade = Math.ceil(Math.max(0, margem - distanciaDoFim) / 4)
+    - Math.ceil(Math.max(0, margem - arraste.y) / 4)
+
+  if (velocidade) {
+    window.scrollBy(0, velocidade)
+    destacaDestino(encontraDestino(arraste.x, arraste.y))
+    arraste.quadro = requestAnimationFrame(rolaDuranteArraste)
+  } else {
+    arraste.quadro = null
+  }
+}
+
+despenserLivros.addEventListener("pointermove", event => {
+  if (arraste?.pointerId === event.pointerId) atualizaArraste(event)
+})
+
+function limpaArraste() {
+  const { imagem, previa, quadro, pointerId } = arraste
+  cancelAnimationFrame(quadro)
+  destacaDestino(null)
+  previa.remove()
+  imagem.style.opacity = ""
+  arraste = null
+  if (imagem.hasPointerCapture(pointerId)) imagem.releasePointerCapture(pointerId)
+}
+
+despenserLivros.addEventListener("pointerup", event => {
+  if (arraste?.pointerId !== event.pointerId) return
+
+  const destino = encontraDestino(event.clientX, event.clientY)
+  const imagem = arraste.imagem
+  limpaArraste()
+  if (!destino) return
+  if (livroCorreto.testamento === destino.id) {
+    realizaAcoesDeAcerto(imagem)
+  } else {
+    realizaAcoesDeErro()
+  }
+})
+
+function cancelaArraste(event) {
+  if (arraste?.pointerId === event.pointerId) limpaArraste()
+}
+
+despenserLivros.addEventListener("pointercancel", cancelaArraste)
+despenserLivros.addEventListener("lostpointercapture", cancelaArraste)
+window.addEventListener("blur", () => {
+  if (arraste) limpaArraste()
+})
+
+function realizaAcoesDeErro() {
+  pontuacao.errandoTestamento()
+  const modalErro = document.getElementById("modal-erro")
+  modalErro.checked = true
+  setTimeout(() => {
+    modalErro.checked = false
+  }, 1200)
+}
+
+function realizaAcoesDeAcerto(imagem) {
+  imagem.remove()
+  pontuacao.adicionaPontuacaoCorretaTestamento()
   livroCorreto.fechaABiblia()
-  inputDeResposta.value = ""
   inputDeResposta.disabled = true
-  ajustaFonteDaResposta()
   verificaFimDeJogo()
   document.getElementById("modal-acerto").checked = true
   setTimeout(() => {
     document.getElementById("modal-acerto").checked = false
+    inputDeResposta.value = ""
+    ajustaFonteDaResposta()
     gerenciadorDosLivros.habilitaLivroSorteado()
   }, 2000)
 }
@@ -307,7 +426,7 @@ function realizaAcoesDeFimDeJogo() {
 }
 
 function passaAVez() {
-  if (!livroCorreto) return
+  if (!livroCorreto || inputDeResposta.disabled) return
 
 
   const inputNomeDoLivro = document.getElementById("nome-do-livro")

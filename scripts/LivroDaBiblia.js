@@ -14,7 +14,7 @@ export class LivroDaBiblia {
         setTimeout(() => {
             livroElementoHTML.src = this.src + '?t=' + Date.now();
         }, 10);
-        document.getElementById("container-dicas").textContent = ""
+        document.getElementById("texto-dica").textContent = ""
     }
     isRespostaCerta(resposta) {
         return this.id == resposta
@@ -26,11 +26,13 @@ export class LivroDaBiblia {
         return this.testamento == "nt"
     }
     fechaABiblia() {
-        document.getElementById("obs2").style.display = ""
+        const pagina = document.getElementById("pagina2")
+        pagina.classList.remove("livro-aberto", "dica-exibida")
+        delete pagina.dataset.observacao
         const livroElementoHTML = document.getElementById("livro")
         livroElementoHTML.src = "/imagens/livrofechado.jpg"
         const containerDicas = document.getElementById("container-dicas")
-        containerDicas.textContent = ""
+        document.getElementById("texto-dica").textContent = ""
         containerDicas.style.display = ""
         document.getElementById("botao-despenser-dicas").style.display = ""
     }

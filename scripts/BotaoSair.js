@@ -18,12 +18,6 @@ class BotaoSair {
         }
         return dadosSalvos
     }
-    escondeBotao() {
-        this.html.style.display="none"
-    }
-    mostraBotao() {
-        this.html.style.display="block"
-    }
     pegaDadosZerados() {
         return{
             pontuacao:0,
