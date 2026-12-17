@@ -117,7 +117,10 @@ function ajustaFonteDaResposta() {
 inputDeResposta.addEventListener("input", ajustaFonteDaResposta)
 inputDeResposta.addEventListener("click", () => {
   const pagina = document.getElementById("pagina2")
-  if (pagina.classList.contains("dica-exibida")) pagina.dataset.observacao = "oculta"
+  if (pagina.classList.contains("dica-exibida")) {
+    pagina.dataset.observacao = "oculta"
+    document.getElementById("container-dicas").style.display = "none"
+  }
 })
 let ultimaLarguraDoCampo
 new ResizeObserver(([campo]) => {

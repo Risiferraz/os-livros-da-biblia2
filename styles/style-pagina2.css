@@ -218,11 +218,12 @@ h2 {
 }
 
 #nome-autocomplete {
+    position: relative;
     grid-area: 4 / 1 / span 1 / span 2;
     width: 100%;
     margin: auto;
     padding-left: 5%;
-    z-index: 2;
+    z-index: 11;
 }
 
 #nome-do-livro {
@@ -238,6 +239,13 @@ h2 {
     border-radius: 4px;
     box-shadow: 1px 1px 2px #333333;
     text-transform: uppercase;
+}
+
+#nome-do-livroautocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 5%;
+    right: 0;
 }
 
 #nome-do-livroautocomplete-list div {
@@ -391,6 +399,10 @@ h2 {
     position: relative;
     margin: auto;
     z-index: 10;
+}
+
+#sair-salvar:hover {
+    cursor: pointer;
 }
 
 /* MENSAGENS TEMPORÁRIAS */
